@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ezyvet-mcp"
+version = "0.1.0"
+description = "MCP server for ezyVet veterinary practice management API v1. 8 tools for AI agents to inventory animals + contacts, list and create appointments (env-gated), read consults + invoices + products. Appointment creation gated by EZYVET_ALLOW_WRITE=true."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Ryan Hammer (NoBanks)", email = "nobanksnearby@gmail.com" }]
+requires-python = ">=3.11"
+keywords = ["mcp", "model-context-protocol", "ezyvet", "veterinary", "vet-pims", "ai-agents"]
+classifiers = ["Development Status :: 4 - Beta", "Intended Audience :: Developers", "License :: OSI Approved :: MIT License", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3.11", "Programming Language :: Python :: 3.12"]
+dependencies = ["mcp>=1.0.0", "httpx>=0.27.0", "pydantic>=2.0.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0", "pytest-asyncio>=0.21.0", "respx>=0.20.0"]
+
+[project.scripts]
+ezyvet-mcp = "ezyvet_mcp.server:main_sync"
+
+[project.urls]
+Homepage = "https://www.ezyvet.com/"
+Documentation = "https://developers.ezyvet.com/"
+Repository = "https://github.com/NoBanks/ezyvet-mcp"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ezyvet_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
